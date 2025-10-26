@@ -1,28 +1,33 @@
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
+{-# LANGUAGE TemplateHaskell #-}
 
 module App.Types where
 
 import Control.Monad.Reader
 import Control.Monad.State
-import Data.Text (Text)
+import Data.Map (Map)
 import Data.Yaml (FromJSON, ToJSON)
 import GHC.Generics (Generic)
+import Lens.Micro.TH (makeLenses)
 
-data Config = Config
-    { cfgFile :: FilePath
+newtype Config = Config
+    { storeFile :: FilePath
     }
     deriving (Show)
 
-data CounterState = CounterState
-    { count :: Int
+data AppState = AppState
+    { _dir :: FilePath
+    , _versions :: Map String Integer
     }
     deriving (Show, Generic)
 
-instance FromJSON CounterState
-instance ToJSON CounterState
+makeLenses ''AppState
+
+instance FromJSON AppState
+instance ToJSON AppState
 
 newtype App a = App
-    { unApp :: ReaderT Config (StateT CounterState IO) a
+    { unApp :: ReaderT Config (StateT AppState IO) a
     }
-    deriving (Functor, Applicative, Monad, MonadIO, MonadReader Config, MonadState CounterState)
+    deriving (Functor, Applicative, Monad, MonadIO, MonadReader Config, MonadState AppState)
