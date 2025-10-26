@@ -25,7 +25,10 @@ source-repository head
 
 library
   exposed-modules:
-      Lib
+      App.Run
+      App.Types
+      CLI.Parser
+      Feature.Counter
   other-modules:
       Paths_mtm_poc
   autogen-modules:
@@ -35,6 +38,14 @@ library
   ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints
   build-depends:
       base >=4.7 && <5
+    , microlens
+    , microlens-mtl
+    , microlens-th
+    , mtl
+    , optparse-applicative
+    , text
+    , transformers
+    , yaml
   default-language: Haskell2010
 
 executable mtm-poc-exe
@@ -48,7 +59,15 @@ executable mtm-poc-exe
   ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -threaded -rtsopts -with-rtsopts=-N
   build-depends:
       base >=4.7 && <5
+    , microlens
+    , microlens-mtl
+    , microlens-th
+    , mtl
     , mtm-poc
+    , optparse-applicative
+    , text
+    , transformers
+    , yaml
   default-language: Haskell2010
 
 test-suite mtm-poc-test
@@ -63,5 +82,16 @@ test-suite mtm-poc-test
   ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -threaded -rtsopts -with-rtsopts=-N
   build-depends:
       base >=4.7 && <5
+    , microlens
+    , microlens-mtl
+    , microlens-th
+    , mtl
     , mtm-poc
+    , optparse-applicative
+    , tasty
+    , tasty-hunit
+    , tasty-quickcheck
+    , text
+    , transformers
+    , yaml
   default-language: Haskell2010
